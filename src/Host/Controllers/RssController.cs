@@ -2,21 +2,27 @@ using System.ServiceModel.Syndication;
 using System.Text;
 using System.Xml;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Localization;
+using Passerelle.Domain.Entities;
 using Passerelle.Host.Interfaces;
 
 namespace Passerelle.Host.Controllers;
 
 [Route("feed.xml")]
-public sealed class RssController(ILinkRepository linkRepository) : Controller
+public sealed class RssController(
+    ILinkRepository linkRepository,
+    ISiteSettingsService siteSettingsService,
+    IStringLocalizer<SharedResource> localizer) : Controller
 {
-    public async Task<IActionResult> Index()
+    public async Task<IActionResult> Index(CancellationToken cancellationToken = default)
     {
+        SiteSettings siteSettings = await siteSettingsService.GetAsync(cancellationToken);
         var (items, _)
             = await linkRepository.SearchAsync(null, null, "newest", 1, 50);
 
         var feed = new SyndicationFeed(
-            "Passerelle",
-            "Derniers liens partagés sur Passerelle",
+            siteSettings.SiteName,
+            string.Format(localizer["Rss_FeedDescription"].Value, siteSettings.SiteName),
             new Uri($"{Request.Scheme}://{Request.Host}/"))
         {
             Items = items.Select(link => new SyndicationItem(

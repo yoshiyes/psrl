@@ -211,6 +211,9 @@ Passerelle can be configured via `src/Host/appsettings.json` or environment vari
 | `DatabaseProvider` | Database engine (`PostgreSql` or `Sqlite`). Auto-detected if connection string contains `Data Source=`. | `SQLite` |
 | `ConnectionStrings__DefaultConnection` | Database connection string. For SQLite, e.g. `Data Source=data/passerelle.db`. | `Host=localhost;Port=5432;Database=passerelle;Username=postgres;Password=password` |
 | `Gallery__StoragePath` | Directory path used to store original gallery images and generated thumbnails | `data/gallery` |
+| `Site__LogoStoragePath` | Directory path used to store uploaded site logo | `data/branding` |
+| `Cache__SiteSettingsMinutes` | In-memory cache validity duration in minutes for site settings| `10` |
+| `Cache__MediaMinutes` | HTTP `Cache-Control` validity duration in minutes for gallery media and site logo| `1440` |
 | `UserAdmin__Email` | Email for the initial administrator | `admin@linkshare.local` |
 | `UserAdmin__Password` | Password for the initial administrator | `Admin12345@` |
 | `Authentication__AuthRoute` | Base route for auth controller | `/auth` |

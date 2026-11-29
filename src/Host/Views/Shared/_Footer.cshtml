@@ -1,3 +1,28 @@
+@using Passerelle.Domain.Entities
+@using Passerelle.Host.Interfaces
+@inject ISiteSettingsService SiteSettingsService
+@{
+    SiteSettings siteSettings = await SiteSettingsService.GetAsync();
+
+    string effectiveCreditName = string.IsNullOrWhiteSpace(siteSettings.FooterCreditName)
+        ? SiteSettings.DefaultFooterCreditName
+        : siteSettings.FooterCreditName;
+
+    string? effectiveCreditUrl = string.IsNullOrWhiteSpace(siteSettings.FooterCreditName) &&
+                                 string.IsNullOrWhiteSpace(siteSettings.FooterCreditUrl)
+        ? SiteSettings.DefaultFooterCreditUrl
+        : siteSettings.FooterCreditUrl;
+
+    bool hasValidCreditUrl = !string.IsNullOrWhiteSpace(effectiveCreditUrl) &&
+                             Uri.TryCreate(effectiveCreditUrl, UriKind.Absolute, out Uri? creditUri) &&
+                             (creditUri.Scheme == Uri.UriSchemeHttp || creditUri.Scheme == Uri.UriSchemeHttps);
+
+    bool isDefaultCredit = string.Equals(
+        effectiveCreditName,
+        SiteSettings.DefaultFooterCreditName,
+        StringComparison.OrdinalIgnoreCase);
+}
+
 <footer
     id="page-footer"
     class="flex flex-none items-center bg-white dark:bg-gray-800"
@@ -6,28 +31,57 @@
         class="container mx-auto flex flex-col px-4 text-center text-sm md:flex-row md:justify-between md:text-left lg:px-8 xl:max-w-7xl"
     >
         <div class="pt-4 pb-1 md:pb-4">
-            <a asp-controller="Home" asp-action="Index"
-               class="font-medium text-orange-600 hover:text-orange-400 dark:text-orange-400 dark:hover:text-orange-300">
-                Passerelle
-            </a>
+            @if (!string.IsNullOrWhiteSpace(siteSettings.FooterLeftText))
+            {
+                <span class="text-gray-600 dark:text-gray-300">@siteSettings.FooterLeftText</span>
+            }
+            else
+            {
+                <a asp-area="" asp-controller="Home" asp-action="Index"
+                   class="font-medium text-orange-600 hover:text-orange-400 dark:text-orange-400 dark:hover:text-orange-300">
+                    @siteSettings.SiteName
+                </a>
+            }
         </div>
-        <div class="inline-flex items-center justify-center pt-1 pb-4 md:pt-4">
-            <span>@L["Footer_BuiltIn"]</span>
-            <svg xmlns="http://www.w3.org/2000/svg" id="flag-icons-fr" viewBox="0 0 640 480"
-                 class="hi-solid hi-heart mx-1 inline-block size-4 text-red-600">
-                <path fill="#000091" d="M0 0h213.3v480H0z"/>
-                <path fill="#fff" d="M213.3 0h213.4v480H213.3z"/>
-                <path fill="#e1000f" d="M426.7 0H640v480H426.7z"/>
-            </svg>
-            <span>
-                @L["Footer_By"]
-                <a
-                    href="https://debugmoi.fr"
-                    class="font-medium text-orange-600 hover:text-orange-400 dark:text-orange-400 dark:hover:text-orange-300"
-                    target="_blank"
-                >debugmoi</a
-                ></span
-            >
-        </div>
+        @if (siteSettings.ShowFooterCredit)
+        {
+            <div class="inline-flex items-center justify-center pt-1 pb-4 md:pt-4">
+                @if (isDefaultCredit)
+                {
+                    <span>@L["Footer_BuiltIn"]</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" id="flag-icons-fr" viewBox="0 0 640 480"
+                         class="hi-solid hi-heart mx-1 inline-block size-4 text-red-600">
+                        <path fill="#000091" d="M0 0h213.3v480H0z"/>
+                        <path fill="#fff" d="M213.3 0h213.4v480H213.3z"/>
+                        <path fill="#e1000f" d="M426.7 0H640v480H426.7z"/>
+                    </svg>
+                    <span>
+                        @L["Footer_By"]
+                        @if (hasValidCreditUrl)
+                        {
+                            <a href="@effectiveCreditUrl"
+                               class="font-medium text-orange-600 hover:text-orange-400 dark:text-orange-400 dark:hover:text-orange-300"
+                               target="_blank"
+                               rel="noopener noreferrer">@effectiveCreditName</a>
+                        }
+                        else
+                        {
+                            <span class="font-medium text-gray-700 dark:text-gray-200">@effectiveCreditName</span>
+                        }
+                    </span>
+                }
+                else if (hasValidCreditUrl)
+                {
+                    <a href="@effectiveCreditUrl"
+                       class="font-medium text-orange-600 hover:text-orange-400 dark:text-orange-400 dark:hover:text-orange-300"
+                       target="_blank"
+                       rel="noopener noreferrer">@effectiveCreditName</a>
+                }
+                else
+                {
+                    <span class="text-gray-600 dark:text-gray-300">@effectiveCreditName</span>
+                }
+            </div>
+        }
     </div>
 </footer>

@@ -5,6 +5,7 @@ using Microsoft.Extensions.Options;
 using Passerelle.Domain.Entities;
 using Passerelle.Host.Data;
 using Passerelle.Host.Interfaces;
+using Passerelle.Host.Options;
 using Passerelle.Host.Repositories;
 using Passerelle.Host.Services;
 using Serilog;
@@ -21,6 +22,8 @@ public static class Startup
 
         builder.UseDatabase();
 
+        builder.Services.Configure<CacheOptions>(
+            builder.Configuration.GetSection(CacheOptions.SectionName));
         builder.Services.AddMemoryCache();
         builder.Services.AddScoped<ISiteSettingsService, SiteSettingsService>();
         builder.Services.AddScoped<ILinkRepository, LinkRepository>();
@@ -28,6 +31,7 @@ public static class Startup
         builder.Services.AddScoped<IGalleryRepository, GalleryRepository>();
         builder.Services.AddScoped<IImageTagRepository, ImageTagRepository>();
         builder.Services.AddSingleton<IGalleryStorageService, GalleryStorageService>();
+        builder.Services.AddSingleton<ISiteLogoStorageService, SiteLogoStorageService>();
 
         builder.Services.AddLocalization();
 
