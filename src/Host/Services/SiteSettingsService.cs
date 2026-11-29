@@ -1,21 +1,30 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Caching.Memory;
+using Microsoft.Extensions.Options;
 using Passerelle.Domain.Entities;
 using Passerelle.Host.Data;
 using Passerelle.Host.Interfaces;
+using Passerelle.Host.Options;
 
 namespace Passerelle.Host.Services;
 
 public sealed class SiteSettingsService(
     ApplicationDbContext db,
-    IMemoryCache cache) : ISiteSettingsService
+    IMemoryCache cache,
+    IOptions<CacheOptions> cacheOptions) : ISiteSettingsService
 {
     private const string CacheKey = "Passerelle:SiteSettings";
 
     public async Task<SiteSettings> GetAsync(CancellationToken cancellationToken = default)
     {
-        if (cache.TryGetValue(CacheKey, out SiteSettings? cached) && cached is not null)
+        int cacheMinutes = cacheOptions.Value.SiteSettingsMinutes;
+
+        if (cacheMinutes > 0 &&
+            cache.TryGetValue(CacheKey, out SiteSettings? cached) &&
+            cached is not null)
+        {
             return cached;
+        }
 
         SiteSettings? settings = await db.SiteSettings
             .AsNoTracking()
@@ -36,7 +45,8 @@ public sealed class SiteSettingsService(
         if (string.IsNullOrWhiteSpace(settings.SiteName))
             settings.SiteName = SiteSettings.DefaultSiteName;
 
-        cache.Set(CacheKey, settings, TimeSpan.FromMinutes(10));
+        if (cacheMinutes > 0)
+            cache.Set(CacheKey, settings, TimeSpan.FromMinutes(cacheMinutes));
 
         return settings;
     }

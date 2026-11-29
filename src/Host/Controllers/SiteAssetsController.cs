@@ -1,13 +1,16 @@
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Options;
 using Passerelle.Domain.Entities;
 using Passerelle.Host.Interfaces;
+using Passerelle.Host.Options;
 
 namespace Passerelle.Host.Controllers;
 
 [Route("site")]
 public sealed class SiteAssetsController(
     ISiteSettingsService siteSettingsService,
-    ISiteLogoStorageService logoStorageService) : Controller
+    ISiteLogoStorageService logoStorageService,
+    IOptions<CacheOptions> cacheOptions) : Controller
 {
     [HttpGet("logo")]
     public async Task<IActionResult> Logo(CancellationToken cancellationToken = default)
@@ -18,7 +21,7 @@ public sealed class SiteAssetsController(
         if (filePath is null)
             return NotFound();
 
-        Response.Headers.CacheControl = "public, max-age=86400";
+        Response.Headers.CacheControl = cacheOptions.Value.GetMediaCacheControlHeader();
         Response.Headers.XContentTypeOptions = "nosniff";
 
         return PhysicalFile(filePath, contentType);
