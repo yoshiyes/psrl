@@ -28,6 +28,7 @@ public static class Startup
         builder.Services.AddScoped<IGalleryRepository, GalleryRepository>();
         builder.Services.AddScoped<IImageTagRepository, ImageTagRepository>();
         builder.Services.AddSingleton<IGalleryStorageService, GalleryStorageService>();
+        builder.Services.AddSingleton<ISiteLogoStorageService, SiteLogoStorageService>();
 
         builder.Services.AddLocalization();
 

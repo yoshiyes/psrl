@@ -1,12 +1,22 @@
+@using System.Globalization
+@using Passerelle.Domain.Entities
+@using Passerelle.Host.Interfaces
+@inject ISiteSettingsService SiteSettingsService
+@{
+    SiteSettings siteSettings = await SiteSettingsService.GetAsync();
+}
 <!DOCTYPE html>
-<html lang="@System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName" class="h-full">
+<html lang="@CultureInfo.CurrentUICulture.TwoLetterISOLanguageName" class="h-full">
 <head>
     <meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <title>@ViewData["Title"] - Passerelle</title>
-    <link rel="alternate" type="application/rss+xml" title="@L["Rss_Title"]" href="/feed.xml"/>
+    <title>@ViewData["Title"] - @siteSettings.SiteName</title>
+    <link rel="alternate" type="application/rss+xml"
+          title="@string.Format(L["Rss_TitleFormat"].Value, siteSettings.SiteName)" href="/feed.xml"/>
 
-    <script src="https://cdn.jsdelivr.net/npm/htmx.org@4.0.0" integrity="sha384-BvJpBiO8Kh31EqtJe5DRIeWrHWnCGkwytKs9NKFi86Hhw96dEqdEMzZDeK9iEGTc" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/htmx.org@4.0.2"
+            integrity="sha384-6NzMyCdh08UZ4b4M17SJJKQLdDijx4z2IqqKLKD0Q/PzCFQLpFuk3konY0WgqbTy"
+            crossorigin="anonymous"></script>
     <link rel="stylesheet" href="~/css/app.css" asp-append-version="true"/>
 </head>
 

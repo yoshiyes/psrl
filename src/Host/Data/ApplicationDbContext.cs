@@ -204,6 +204,34 @@ public class ApplicationDbContext(DbContextOptions options)
             .Property(s => s.IsGalleryEnabled)
             .HasDefaultValue(true);
 
+        modelBuilder.Entity<SiteSettings>()
+            .Property(s => s.SiteName)
+            .IsRequired()
+            .HasMaxLength(80)
+            .HasDefaultValue(Domain.Entities.SiteSettings.DefaultSiteName);
+
+        modelBuilder.Entity<SiteSettings>()
+            .Property(s => s.LogoFileName)
+            .HasMaxLength(120);
+
+        modelBuilder.Entity<SiteSettings>()
+            .Property(s => s.FooterLeftText)
+            .HasMaxLength(200);
+
+        modelBuilder.Entity<SiteSettings>()
+            .Property(s => s.ShowFooterCredit)
+            .HasDefaultValue(true);
+
+        modelBuilder.Entity<SiteSettings>()
+            .Property(s => s.FooterCreditName)
+            .HasMaxLength(100)
+            .HasDefaultValue(Domain.Entities.SiteSettings.DefaultFooterCreditName);
+
+        modelBuilder.Entity<SiteSettings>()
+            .Property(s => s.FooterCreditUrl)
+            .HasMaxLength(250)
+            .HasDefaultValue(Domain.Entities.SiteSettings.DefaultFooterCreditUrl);
+
         #endregion
     }
 

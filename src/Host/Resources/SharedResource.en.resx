@@ -264,4 +264,42 @@
   <data name="Admin_Settings_Gallery_Enabled" xml:space="preserve"><value>Enabled</value></data>
   <data name="Admin_Settings_Gallery_Disabled" xml:space="preserve"><value>Disabled</value></data>
   <data name="Admin_Settings_Save" xml:space="preserve"><value>Update Preferences</value></data>
+
+  <data name="Rss_TitleFormat" xml:space="preserve"><value>{0} - Latest links</value></data>
+  <data name="Rss_FeedDescription" xml:space="preserve"><value>Latest links shared on {0}</value></data>
+
+  <data name="Admin_Settings_Branding_Title" xml:space="preserve"><value>Site Identity</value></data>
+  <data name="Admin_Settings_Branding_Description" xml:space="preserve"><value>Customize the site name shown in the header, page titles, and RSS feed, as well as the header logo.</value></data>
+  <data name="Admin_Settings_SiteName_Label" xml:space="preserve"><value>Site name</value></data>
+  <data name="Admin_Settings_SiteName_Help" xml:space="preserve"><value>Displayed in the header, admin sidebar, page titles, login page, and RSS feed.</value></data>
+  <data name="Admin_Settings_SiteName_Placeholder" xml:space="preserve"><value>Passerelle</value></data>
+  <data name="Admin_Settings_Logo_Label" xml:space="preserve"><value>Header logo</value></data>
+  <data name="Admin_Settings_Logo_Help" xml:space="preserve"><value>Accepted formats: PNG, JPG, WebP, or SVG (max 2 MB). Raster images are automatically optimized.</value></data>
+  <data name="Admin_Settings_Logo_Current" xml:space="preserve"><value>Current logo:</value></data>
+  <data name="Admin_Settings_Logo_Default" xml:space="preserve"><value>Default icon</value></data>
+  <data name="Admin_Settings_Logo_Remove" xml:space="preserve"><value>Reset to default icon</value></data>
+
+  <data name="Admin_Settings_Footer_Title" xml:space="preserve"><value>Footer</value></data>
+  <data name="Admin_Settings_Footer_Description" xml:space="preserve"><value>Configure the information displayed in the public and admin footer.</value></data>
+  <data name="Admin_Settings_FooterLeftText_Label" xml:space="preserve"><value>Left text (optional)</value></data>
+  <data name="Admin_Settings_FooterLeftText_Help" xml:space="preserve"><value>Leave empty to display the site name as a link to the home page.</value></data>
+  <data name="Admin_Settings_FooterLeftText_Placeholder" xml:space="preserve"><value>E.g. © 2026 My Site — All rights reserved</value></data>
+  <data name="Admin_Settings_FooterCredit_Label" xml:space="preserve"><value>Right-side credit</value></data>
+  <data name="Admin_Settings_FooterCredit_Shown" xml:space="preserve"><value>Shown</value></data>
+  <data name="Admin_Settings_FooterCredit_Hidden" xml:space="preserve"><value>Hidden</value></data>
+  <data name="Admin_Settings_FooterCreditName_Label" xml:space="preserve"><value>Credit name or label</value></data>
+  <data name="Admin_Settings_FooterCreditName_Placeholder" xml:space="preserve"><value>debugmoi</value></data>
+  <data name="Admin_Settings_FooterCreditName_Help" xml:space="preserve"><value>Leave empty to display the default credit.</value></data>
+  <data name="Admin_Settings_FooterCreditUrl_Label" xml:space="preserve"><value>Credit URL (optional)</value></data>
+  <data name="Admin_Settings_FooterCreditUrl_Placeholder" xml:space="preserve"><value>https://debugmoi.fr</value></data>
+  <data name="Admin_Settings_FooterCreditUrl_Help" xml:space="preserve"><value>If provided, the credit label becomes a clickable link (http:// or https://).</value></data>
+
+  <data name="Validation_SiteName_Required" xml:space="preserve"><value>Site name is required.</value></data>
+  <data name="Validation_SiteName_Length" xml:space="preserve"><value>Site name must not exceed 80 characters.</value></data>
+  <data name="Validation_LogoFile_Invalid" xml:space="preserve"><value>The selected logo file is invalid (allowed formats: PNG, JPG, WebP, SVG).</value></data>
+  <data name="Validation_LogoFile_TooLarge" xml:space="preserve"><value>Logo file must not exceed 2 MB.</value></data>
+  <data name="Validation_FooterLeftText_Length" xml:space="preserve"><value>Footer text must not exceed 200 characters.</value></data>
+  <data name="Validation_FooterCreditName_Length" xml:space="preserve"><value>Credit label must not exceed 100 characters.</value></data>
+  <data name="Validation_FooterCreditUrl_Length" xml:space="preserve"><value>Credit URL must not exceed 250 characters.</value></data>
+  <data name="Validation_FooterCreditUrl_Invalid" xml:space="preserve"><value>Credit URL must be a valid HTTP or HTTPS address.</value></data>
 </root>

@@ -24,12 +24,20 @@ public sealed class SiteSettingsService(
 
         if (settings is null)
         {
-            settings = new SiteSettings { IsGalleryEnabled = true };
+            settings = new SiteSettings
+            {
+                IsGalleryEnabled = true,
+                ShowFooterCredit = true
+            };
             db.SiteSettings.Add(settings);
             await db.SaveChangesAsync(cancellationToken);
         }
 
+        if (string.IsNullOrWhiteSpace(settings.SiteName))
+            settings.SiteName = SiteSettings.DefaultSiteName;
+
         cache.Set(CacheKey, settings, TimeSpan.FromMinutes(10));
+
         return settings;
     }
 
@@ -38,21 +46,52 @@ public sealed class SiteSettingsService(
         SiteSettings settings = await GetAsync(cancellationToken);
         return settings.IsGalleryEnabled;
     }
-
-    public async Task UpdateGalleryEnabledAsync(bool enabled, CancellationToken cancellationToken = default)
+    
+    public async Task UpdateAsync(SiteSettingsUpdateModel model, CancellationToken cancellationToken = default)
     {
         SiteSettings? settings = await db.SiteSettings
             .OrderBy(s => s.CreatedAt)
             .FirstOrDefaultAsync(cancellationToken);
 
+        string normalizedSiteName = string.IsNullOrWhiteSpace(model.SiteName)
+            ? SiteSettings.DefaultSiteName
+            : model.SiteName.Trim();
+
+        string? normalizedFooterLeftText = string.IsNullOrWhiteSpace(model.FooterLeftText)
+            ? null
+            : model.FooterLeftText.Trim();
+
+        string? normalizedCreditName = string.IsNullOrWhiteSpace(model.FooterCreditName)
+            ? null
+            : model.FooterCreditName.Trim();
+
+        string? normalizedCreditUrl = string.IsNullOrWhiteSpace(model.FooterCreditUrl)
+            ? null
+            : model.FooterCreditUrl.Trim();
+
         if (settings is null)
         {
-            settings = new SiteSettings { IsGalleryEnabled = enabled };
+            settings = new SiteSettings
+            {
+                IsGalleryEnabled = model.IsGalleryEnabled,
+                SiteName = normalizedSiteName,
+                LogoFileName = model.LogoFileName,
+                FooterLeftText = normalizedFooterLeftText,
+                ShowFooterCredit = model.ShowFooterCredit,
+                FooterCreditName = normalizedCreditName,
+                FooterCreditUrl = normalizedCreditUrl
+            };
             db.SiteSettings.Add(settings);
         }
         else
         {
-            settings.IsGalleryEnabled = enabled;
+            settings.IsGalleryEnabled = model.IsGalleryEnabled;
+            settings.SiteName = normalizedSiteName;
+            settings.LogoFileName = model.LogoFileName;
+            settings.FooterLeftText = normalizedFooterLeftText;
+            settings.ShowFooterCredit = model.ShowFooterCredit;
+            settings.FooterCreditName = normalizedCreditName;
+            settings.FooterCreditUrl = normalizedCreditUrl;
         }
 
         await db.SaveChangesAsync(cancellationToken);
