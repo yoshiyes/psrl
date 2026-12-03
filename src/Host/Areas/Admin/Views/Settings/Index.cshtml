@@ -1,0 +1,298 @@
+@model Passerelle.Host.ViewModels.AdminSettingsViewModel
+@{
+    ViewData["Title"] = L["Admin_Settings_Title"].Value;
+}
+
+<form method="post"
+      action="/admin/settings"
+      enctype="multipart/form-data"
+      class="space-y-6">
+    @Html.AntiForgeryToken()
+
+    @if (Model.Saved)
+    {
+        <div
+            class="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800 dark:border-emerald-900/40 dark:bg-emerald-900/20 dark:text-emerald-300">
+            @L["Admin_Settings_Saved"]
+        </div>
+    }
+
+    @if (!ViewData.ModelState.IsValid)
+    {
+        <div asp-validation-summary="All"
+             class="rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800 dark:border-rose-900/40 dark:bg-rose-900/20 dark:text-rose-300">
+        </div>
+    }
+
+    <!-- Site Identity Card -->
+    <div class="flex flex-col overflow-hidden rounded-lg bg-white shadow-xs dark:bg-gray-800 dark:text-gray-100">
+        <div class="bg-gray-50 px-5 py-4 dark:bg-gray-700/50">
+            <h3 class="flex items-center gap-2 font-semibold">
+                <svg class="hi-mini hi-sparkles inline-block size-5 text-orange-500"
+                     xmlns="http://www.w3.org/2000/svg"
+                     viewBox="0 0 20 20"
+                     fill="currentColor"
+                     aria-hidden="true">
+                    <path
+                        d="M15.98 1.804a1 1 0 0 0-1.96 0l-.24 1.192a1 1 0 0 1-.784.785l-1.192.238a1 1 0 0 0 0 1.962l1.192.238a1 1 0 0 1 .785.785l.238 1.192a1 1 0 0 0 1.962 0l.238-1.192a1 1 0 0 1 .785-.785l1.192-.238a1 1 0 0 0 0-1.962l-1.192-.238a1 1 0 0 1-.785-.785l-.238-1.192ZM6.949 5.684a1 1 0 0 0-1.898 0l-.683 2.051a1 1 0 0 1-.633.633l-2.051.683a1 1 0 0 0 0 1.898l2.051.684a1 1 0 0 1 .633.632l.683 2.051a1 1 0 0 0 1.898 0l.683-2.051a1 1 0 0 1 .633-.633l2.051-.683a1 1 0 0 0 0-1.898l-2.051-.683a1 1 0 0 1-.633-.633L6.95 5.684ZM13.949 13.684a1 1 0 0 0-1.898 0l-.184.551a1 1 0 0 1-.632.633l-.551.183a1 1 0 0 0 0 1.898l.551.183a1 1 0 0 1 .633.633l.183.551a1 1 0 0 0 1.898 0l.184-.551a1 1 0 0 1 .632-.633l.551-.183a1 1 0 0 0 0-1.898l-.551-.184a1 1 0 0 1-.633-.632l-.183-.551Z"/>
+                </svg>
+                <span>@L["Admin_Settings_Branding_Title"]</span>
+            </h3>
+        </div>
+
+        <div class="grow p-5 md:flex md:gap-5">
+            <p class="mb-5 text-sm text-gray-500 md:w-1/3 md:flex-none dark:text-gray-400">
+                @L["Admin_Settings_Branding_Description"]
+            </p>
+
+            <div class="space-y-6 md:w-1/2">
+                <!-- Site Name -->
+                <div class="space-y-1.5">
+                    <label asp-for="SiteName" class="block text-sm font-medium">
+                        @L["Admin_Settings_SiteName_Label"]
+                    </label>
+                    <input asp-for="SiteName"
+                           placeholder="@L["Admin_Settings_SiteName_Placeholder"].Value"
+                           class="block w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm leading-6 placeholder-gray-400 focus:border-orange-500 focus:ring-3 focus:ring-orange-500/50 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-100 dark:placeholder-gray-500 dark:focus:border-orange-500"/>
+                    <p class="text-xs text-gray-500 dark:text-gray-400">
+                        @L["Admin_Settings_SiteName_Help"]
+                    </p>
+                    <span asp-validation-for="SiteName" class="text-xs text-rose-600 dark:text-rose-400"></span>
+                </div>
+
+                <!-- Header Logo -->
+                <div class="space-y-2.5">
+                    <label asp-for="LogoFile" class="block text-sm font-medium">
+                        @L["Admin_Settings_Logo_Label"]
+                    </label>
+
+                    <div
+                        class="flex items-center gap-3 rounded-lg border border-gray-200 bg-gray-50 px-3.5 py-2.5 dark:border-gray-700 dark:bg-gray-900/40">
+                        <span class="text-xs font-medium text-gray-500 dark:text-gray-400">
+                            @L["Admin_Settings_Logo_Current"]
+                        </span>
+                        @if (!string.IsNullOrWhiteSpace(Model.CurrentLogoFileName))
+                        {
+                            <div class="inline-flex items-center gap-2 rounded-md bg-gray-800 px-2.5 py-1.5">
+                                <img src="/site/logo?v=@Uri.EscapeDataString(Model.CurrentLogoFileName)"
+                                     alt="@Model.SiteName"
+                                     class="h-6 w-auto max-w-32 object-contain"/>
+                            </div>
+                        }
+                        else
+                        {
+                            <div
+                                class="inline-flex items-center gap-2 rounded-md bg-gray-800 px-2.5 py-1.5 text-xs text-gray-200">
+                                <svg class="inline-block size-5 text-orange-400"
+                                     xmlns="http://www.w3.org/2000/svg"
+                                     viewBox="0 0 16 16"
+                                     fill="currentColor"
+                                     aria-hidden="true">
+                                    <path
+                                        d="M8 1a.75.75 0 0 1 .75.75v1.5a.75.75 0 0 1-1.5 0v-1.5A.75.75 0 0 1 8 1ZM10.5 8a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0ZM12.95 4.11a.75.75 0 1 0-1.06-1.06l-1.062 1.06a.75.75 0 0 0 1.061 1.062l1.06-1.061ZM15 8a.75.75 0 0 1-.75.75h-1.5a.75.75 0 0 1 0-1.5h1.5A.75.75 0 0 1 15 8ZM11.89 12.95a.75.75 0 0 0 1.06-1.06l-1.06-1.062a.75.75 0 0 0-1.062 1.061l1.061 1.06ZM8 12a.75.75 0 0 1 .75.75v1.5a.75.75 0 0 1-1.5 0v-1.5A.75.75 0 0 1 8 12ZM5.172 11.89a.75.75 0 0 0-1.061-1.062L3.05 11.89a.75.75 0 1 0 1.06 1.06l1.06-1.06ZM4 8a.75.75 0 0 1-.75.75h-1.5a.75.75 0 0 1 0-1.5h1.5A.75.75 0 0 1 4 8ZM4.11 5.172A.75.75 0 0 0 5.173 4.11L4.11 3.05a.75.75 0 1 0-1.06 1.06l1.06 1.06Z"/>
+                                </svg>
+                                <span>@L["Admin_Settings_Logo_Default"]</span>
+                            </div>
+                        }
+                    </div>
+
+                    <input asp-for="LogoFile"
+                           type="file"
+                           accept=".png,.jpg,.jpeg,.webp,.svg"
+                           class="block w-full text-sm text-gray-700 file:mr-4 file:rounded-lg file:border-0 file:bg-orange-50 file:px-4 file:py-2 file:text-sm file:font-semibold file:text-orange-700 hover:file:bg-orange-100 dark:text-gray-300 dark:file:bg-orange-900/30 dark:file:text-orange-300"/>
+                    <p class="text-xs text-gray-500 dark:text-gray-400">
+                        @L["Admin_Settings_Logo_Help"]
+                    </p>
+                    <span asp-validation-for="LogoFile" class="text-xs text-rose-600 dark:text-rose-400"></span>
+
+                    @if (!string.IsNullOrWhiteSpace(Model.CurrentLogoFileName))
+                    {
+                        <label class="inline-flex cursor-pointer items-center pt-1">
+                            <input asp-for="RemoveLogo"
+                                   type="checkbox"
+                                   class="size-4 rounded-sm border border-gray-300 text-orange-500 focus:border-orange-500 focus:ring-3 focus:ring-orange-500/50 dark:border-gray-600 dark:bg-gray-800 dark:ring-offset-gray-900 dark:checked:border-transparent dark:checked:bg-orange-500 dark:focus:border-orange-500"/>
+                            <span class="ml-2 text-sm text-gray-700 dark:text-gray-300">
+                                @L["Admin_Settings_Logo_Remove"]
+                            </span>
+                        </label>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer Card -->
+    <div class="flex flex-col overflow-hidden rounded-lg bg-white shadow-xs dark:bg-gray-800 dark:text-gray-100">
+        <div class="bg-gray-50 px-5 py-4 dark:bg-gray-700/50">
+            <h3 class="flex items-center gap-2 font-semibold">
+                <svg class="hi-mini hi-document-text inline-block size-5 text-orange-500"
+                     xmlns="http://www.w3.org/2000/svg"
+                     viewBox="0 0 20 20"
+                     fill="currentColor"
+                     aria-hidden="true">
+                    <path fill-rule="evenodd"
+                          d="M4.5 2A1.5 1.5 0 0 0 3 3.5v13A1.5 1.5 0 0 0 4.5 18h11a1.5 1.5 0 0 0 1.5-1.5V7.621a1.5 1.5 0 0 0-.44-1.06l-4.12-4.122A1.5 1.5 0 0 0 11.378 2H4.5Zm2.25 8.5a.75.75 0 0 0 0 1.5h6.5a.75.75 0 0 0 0-1.5h-6.5Zm0 3a.75.75 0 0 0 0 1.5h6.5a.75.75 0 0 0 0-1.5h-6.5Z"
+                          clip-rule="evenodd"/>
+                </svg>
+                <span>@L["Admin_Settings_Footer_Title"]</span>
+            </h3>
+        </div>
+
+        <div class="grow p-5 md:flex md:gap-5">
+            <p class="mb-5 text-sm text-gray-500 md:w-1/3 md:flex-none dark:text-gray-400">
+                @L["Admin_Settings_Footer_Description"]
+            </p>
+
+            <div class="space-y-6 md:w-1/2">
+                <!-- Footer Left Text -->
+                <div class="space-y-1.5">
+                    <label asp-for="FooterLeftText" class="block text-sm font-medium">
+                        @L["Admin_Settings_FooterLeftText_Label"]
+                    </label>
+                    <input asp-for="FooterLeftText"
+                           placeholder="@L["Admin_Settings_FooterLeftText_Placeholder"].Value"
+                           class="block w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm leading-6 placeholder-gray-400 focus:border-orange-500 focus:ring-3 focus:ring-orange-500/50 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-100 dark:placeholder-gray-500 dark:focus:border-orange-500"/>
+                    <p class="text-xs text-gray-500 dark:text-gray-400">
+                        @L["Admin_Settings_FooterLeftText_Help"]
+                    </p>
+                    <span asp-validation-for="FooterLeftText" class="text-xs text-rose-600 dark:text-rose-400"></span>
+                </div>
+
+                <!-- Footer Right Credit Visibility -->
+                <div class="space-y-2">
+                    <div class="text-sm font-medium">@L["Admin_Settings_FooterCredit_Label"]</div>
+                    <div class="space-y-1 pt-1">
+                        <label class="inline-flex cursor-pointer items-center">
+                            <input type="radio"
+                                   name="ShowFooterCredit"
+                                   id="footer-credit-true"
+                                   value="true"
+                                   checked="@(Model.ShowFooterCredit)"
+                                   onchange="syncFooterCreditVisibility()"
+                                   class="size-4 border border-gray-200 text-orange-500 focus:border-orange-500 focus:ring-3 focus:ring-orange-500/50 dark:border-gray-600 dark:bg-gray-800 dark:ring-offset-gray-900 dark:checked:border-transparent dark:checked:bg-orange-500 dark:focus:border-orange-500"/>
+                            <span class="ml-2 text-sm">@L["Admin_Settings_FooterCredit_Shown"]</span>
+                        </label>
+                        <label class="ml-6 inline-flex cursor-pointer items-center">
+                            <input type="radio"
+                                   name="ShowFooterCredit"
+                                   id="footer-credit-false"
+                                   value="false"
+                                   checked="@(!Model.ShowFooterCredit)"
+                                   onchange="syncFooterCreditVisibility()"
+                                   class="size-4 border border-gray-200 text-orange-500 focus:border-orange-500 focus:ring-3 focus:ring-orange-500/50 dark:border-gray-600 dark:bg-gray-800 dark:ring-offset-gray-900 dark:checked:border-transparent dark:checked:bg-orange-500 dark:focus:border-orange-500"/>
+                            <span class="ml-2 text-sm">@L["Admin_Settings_FooterCredit_Hidden"]</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Footer Credit Fields -->
+                <div id="footer-credit-fields"
+                     class="space-y-4 transition-opacity @(Model.ShowFooterCredit ? "" : "opacity-50")">
+                    <div class="space-y-1.5">
+                        <label asp-for="FooterCreditName" class="block text-sm font-medium">
+                            @L["Admin_Settings_FooterCreditName_Label"]
+                        </label>
+                        <input asp-for="FooterCreditName"
+                               placeholder="@L["Admin_Settings_FooterCreditName_Placeholder"].Value"
+                               class="block w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm leading-6 placeholder-gray-400 focus:border-orange-500 focus:ring-3 focus:ring-orange-500/50 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-100 dark:placeholder-gray-500 dark:focus:border-orange-500"/>
+                        <p class="text-xs text-gray-500 dark:text-gray-400">
+                            @L["Admin_Settings_FooterCreditName_Help"]
+                        </p>
+                        <span asp-validation-for="FooterCreditName"
+                              class="text-xs text-rose-600 dark:text-rose-400"></span>
+                    </div>
+
+                    <div class="space-y-1.5">
+                        <label asp-for="FooterCreditUrl" class="block text-sm font-medium">
+                            @L["Admin_Settings_FooterCreditUrl_Label"]
+                        </label>
+                        <input asp-for="FooterCreditUrl"
+                               type="url"
+                               placeholder="@L["Admin_Settings_FooterCreditUrl_Placeholder"].Value"
+                               class="block w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm leading-6 placeholder-gray-400 focus:border-orange-500 focus:ring-3 focus:ring-orange-500/50 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-100 dark:placeholder-gray-500 dark:focus:border-orange-500"/>
+                        <p class="text-xs text-gray-500 dark:text-gray-400">
+                            @L["Admin_Settings_FooterCreditUrl_Help"]
+                        </p>
+                        <span asp-validation-for="FooterCreditUrl"
+                              class="text-xs text-rose-600 dark:text-rose-400"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Features Card -->
+    <div class="flex flex-col overflow-hidden rounded-lg bg-white shadow-xs dark:bg-gray-800 dark:text-gray-100">
+        <div class="bg-gray-50 px-5 py-4 dark:bg-gray-700/50">
+            <h3 class="flex items-center gap-2 font-semibold">
+                <svg
+                    class="hi-mini hi-cog-6-tooth inline-block size-5 text-orange-500"
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 20 20"
+                    fill="currentColor"
+                    aria-hidden="true">
+                    <path fill-rule="evenodd"
+                          d="M7.84 1.804A1 1 0 0 1 8.82 1h2.36a1 1 0 0 1 .98.804l.331 1.652a6.993 6.993 0 0 1 1.929 1.115l1.598-.54a1 1 0 0 1 1.186.447l1.18 2.044a1 1 0 0 1-.205 1.251l-1.267 1.113a7.047 7.047 0 0 1 0 2.228l1.267 1.113a1 1 0 0 1 .206 1.25l-1.18 2.045a1 1 0 0 1-1.187.447l-1.598-.54a6.993 6.993 0 0 1-1.929 1.115l-.33 1.652a1 1 0 0 1-.98.804H8.82a1 1 0 0 1-.98-.804l-.331-1.652a6.993 6.993 0 0 1-1.929-1.115l-1.598.54a1 1 0 0 1-1.186-.447l-1.18-2.044a1 1 0 0 1 .205-1.251l1.267-1.114a7.05 7.05 0 0 1 0-2.227L1.821 7.773a1 1 0 0 1-.206-1.25l1.18-2.045a1 1 0 0 1 1.187-.447l1.598.54A6.992 6.992 0 0 1 7.51 3.456l.33-1.652ZM10 13a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"
+                          clip-rule="evenodd"/>
+                </svg>
+                <span>@L["Admin_Settings_Features_Title"]</span>
+            </h3>
+        </div>
+
+        <div class="grow p-5 md:flex md:gap-5">
+            <p class="mb-5 text-sm text-gray-500 md:w-1/3 md:flex-none dark:text-gray-400">
+                @L["Admin_Settings_Features_Description"]
+            </p>
+            <div class="space-y-6 md:w-1/2">
+                <div class="space-y-2">
+                    <div class="font-medium">@L["Admin_Settings_Gallery_Label"]</div>
+                    <p class="text-sm text-gray-500 dark:text-gray-400">
+                        @L["Admin_Settings_Gallery_Help"]
+                    </p>
+                    <div class="space-y-1 pt-1">
+                        <label class="inline-flex cursor-pointer items-center">
+                            <input
+                                type="radio"
+                                name="IsGalleryEnabled"
+                                id="gallery-enabled-true"
+                                value="true"
+                                checked="@(Model.IsGalleryEnabled)"
+                                class="size-4 border border-gray-200 text-orange-500 focus:border-orange-500 focus:ring-3 focus:ring-orange-500/50 dark:border-gray-600 dark:bg-gray-800 dark:ring-offset-gray-900 dark:checked:border-transparent dark:checked:bg-orange-500 dark:focus:border-orange-500"/>
+                            <span class="ml-2 text-sm">@L["Admin_Settings_Gallery_Enabled"]</span>
+                        </label>
+                        <label class="ml-6 inline-flex cursor-pointer items-center">
+                            <input
+                                type="radio"
+                                name="IsGalleryEnabled"
+                                id="gallery-enabled-false"
+                                value="false"
+                                checked="@(!Model.IsGalleryEnabled)"
+                                class="size-4 border border-gray-200 text-orange-500 focus:border-orange-500 focus:ring-3 focus:ring-orange-500/50 dark:border-gray-600 dark:bg-gray-800 dark:ring-offset-gray-900 dark:checked:border-transparent dark:checked:bg-orange-500 dark:focus:border-orange-500"/>
+                            <span class="ml-2 text-sm">@L["Admin_Settings_Gallery_Disabled"]</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="flex justify-end">
+        <button
+            type="submit"
+            class="inline-flex items-center justify-center gap-2 rounded-lg border border-orange-700 bg-orange-700 px-4 py-2.5 text-sm leading-5 font-semibold text-white hover:border-orange-600 hover:bg-orange-600 hover:text-white focus:ring-3 focus:ring-orange-400/50 active:border-orange-700 active:bg-orange-700 dark:focus:ring-orange-400/90">
+            @L["Admin_Settings_Save"]
+        </button>
+    </div>
+</form>
+
+@section Scripts {
+    <script>
+        function syncFooterCreditVisibility() {
+            const showCredit = document.getElementById('footer-credit-true')?.checked;
+            const fields = document.getElementById('footer-credit-fields');
+            if (fields) {
+                fields.classList.toggle('opacity-50', !showCredit);
+            }
+        }
+    </script>
+}
