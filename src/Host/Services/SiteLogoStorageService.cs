@@ -1,10 +1,10 @@
 using System.Text;
 using System.Xml;
 using System.Xml.Linq;
+using Meziantou.Framework.Imaging;
+using Meziantou.Framework.Imaging.Formats;
+using Meziantou.Framework.Imaging.Metadata;
 using Passerelle.Host.Interfaces;
-using SixLabors.ImageSharp;
-using SixLabors.ImageSharp.Formats.Webp;
-using SixLabors.ImageSharp.Processing;
 
 namespace Passerelle.Host.Services;
 
@@ -62,47 +62,66 @@ public sealed class SiteLogoStorageService : ISiteLogoStorageService
         if (ext == ".svg")
         {
             string? sanitizedSvg = await ReadAndSanitizeSvgAsync(file, cancellationToken);
-            
+
             if (sanitizedSvg is null)
                 return null;
 
             var svgFileName = $"logo_{fileId}.svg";
             string svgPath = Path.Combine(_storageRoot, svgFileName);
-            
+
             await File.WriteAllTextAsync(svgPath, sanitizedSvg, Encoding.UTF8, cancellationToken);
-            
+
             return svgFileName;
         }
 
         try
         {
             await using Stream inputStream = file.OpenReadStream();
-            using Image image = await Image.LoadAsync(inputStream, cancellationToken);
+            using Image loaded = await Image.LoadAsync(inputStream, cancellationToken: cancellationToken);
+            using Image image = loaded.PixelFormat is PixelFormat.Cmyk32 or PixelFormat.Cmyk64
+                ? loaded.CloneAs<Rgba32>()
+                : loaded.Clone();
 
-            image.Mutate(ctx =>
+            image.AutoOrient(cancellationToken);
+
+            if (image.Width > LogoMaxDimension || image.Height > LogoMaxDimension)
             {
-                ctx.AutoOrient();
-                if (image.Width > LogoMaxDimension || image.Height > LogoMaxDimension)
-                    ctx.Resize(new ResizeOptions
+                image.Resize(
+                    new ResizeOptions(LogoMaxDimension, LogoMaxDimension)
                     {
-                        Size = new Size(LogoMaxDimension, LogoMaxDimension),
-                        Mode = ResizeMode.Max
-                    });
-            });
+                        Mode = ResizeMode.Contain,
+                        AllowUpscaling = false
+                    },
+                    cancellationToken);
+            }
+
+            if (image.Metadata.IccProfile is { ColorSpace: IccProfileColorSpace.Rgb })
+            {
+                image.ConvertColorProfile(IccProfile.Srgb, cancellationToken: cancellationToken);
+            }
 
             image.Metadata.ExifProfile = null;
             image.Metadata.IccProfile = null;
             image.Metadata.XmpProfile = null;
-            image.Metadata.IptcProfile = null;
+            image.Metadata.TextEntries.Clear();
 
             var webpFileName = $"logo_{fileId}.webp";
             string webpPath = Path.Combine(_storageRoot, webpFileName);
-            
-            await image.SaveAsWebpAsync(webpPath, new WebpEncoder { Quality = 90 }, cancellationToken);
-            
+
+            await image.SaveAsync(
+                webpPath,
+                new WebPEncoder
+                {
+                    Compression = WebPCompression.Lossy,
+                    Quality = 90,
+                    AllowBitDepthReduction = true,
+                    MetadataHandling = MetadataHandling.Strip
+                },
+                cancellationToken);
+
             return webpFileName;
         }
-        catch (Exception ex) when (ex is UnknownImageFormatException or InvalidImageContentException)
+        catch (ImageException)
         {
             return null;
         }
@@ -141,7 +160,7 @@ public sealed class SiteLogoStorageService : ISiteLogoStorageService
         {
             string safeName = Path.GetFileName(fileName);
             string fullPath = Path.Combine(_storageRoot, safeName);
-            
+
             if (File.Exists(fullPath))
                 File.Delete(fullPath);
         }
@@ -164,12 +183,12 @@ public sealed class SiteLogoStorageService : ISiteLogoStorageService
             });
 
             XDocument doc = await XDocument.LoadAsync(reader, LoadOptions.None, cancellationToken);
-            
+
             if (doc.Root is null || !string.Equals(doc.Root.Name.LocalName, "svg", StringComparison.OrdinalIgnoreCase))
                 return null;
 
             SanitizeSvgElement(doc.Root);
-            
+
             return doc.ToString(SaveOptions.DisableFormatting);
         }
         catch (Exception ex) when (ex is XmlException or InvalidOperationException)
@@ -181,7 +200,7 @@ public sealed class SiteLogoStorageService : ISiteLogoStorageService
     private static void SanitizeSvgElement(XElement element)
     {
         var children = element.Elements().ToList();
-        
+
         foreach (XElement child in children)
         {
             if (ForbiddenSvgElements.Contains(child.Name.LocalName))
@@ -194,11 +213,11 @@ public sealed class SiteLogoStorageService : ISiteLogoStorageService
         }
 
         var attributes = element.Attributes().ToList();
-        
+
         foreach (XAttribute attr in attributes)
         {
             string name = attr.Name.LocalName;
-            
+
             if (name.StartsWith("on", StringComparison.OrdinalIgnoreCase))
             {
                 attr.Remove();
@@ -207,9 +226,9 @@ public sealed class SiteLogoStorageService : ISiteLogoStorageService
 
             if (!string.Equals(name, "href", StringComparison.OrdinalIgnoreCase) &&
                 !string.Equals(name, "src", StringComparison.OrdinalIgnoreCase)) continue;
-            
+
             string val = attr.Value.Trim();
-            
+
             if (!val.StartsWith('#'))
                 attr.Remove();
         }

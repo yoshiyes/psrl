@@ -40,18 +40,20 @@ A self-hosted link aggregator and photo/drawing gallery for curating and sharing
 ├── compose.yaml
 ├── Passerelle.slnx
 ├── Directory.Packages.props
-└── src/
-    ├── Domain/                # Entities and domain logic
-    └── Host/                  # Web application
-        ├── Areas/Admin/       # Administration area (Links, Categories, Gallery, GalleryTags)
-        ├── Controllers/       # Public controllers (Home, Gallery, Auth, RSS, Culture)
-        ├── Data/              # DbContext and seeding data
-        ├── Repositories/      # Data access layer
-        ├── Services/          # Image processing, EXIF & gallery storage service
-        ├── ViewModels/        # View models
-        ├── Migrations/        # EF Core migrations
-        ├── Views/             # Razor views and layouts
-        └── wwwroot/           # Static assets and compiled CSS
+├── src/
+│   ├── Domain/                # Entities and domain logic
+│   └── Host/                  # Web application
+│       ├── Areas/Admin/       # Administration area (Links, Categories, Gallery, GalleryTags)
+│       ├── Controllers/       # Public controllers (Home, Gallery, Auth, RSS, Culture)
+│       ├── Data/              # DbContext and seeding data
+│       ├── Repositories/      # Data access layer
+│       ├── Services/          # Image processing, EXIF & gallery storage service
+│       ├── ViewModels/        # View models
+│       ├── Migrations/        # EF Core migrations
+│       ├── Views/             # Razor views and layouts
+│       └── wwwroot/           # Static assets and compiled CSS
+└── tests/
+    └── Host.Tests/            # xUnit test suite for Host services
 ```
 
 ## Quick start with Docker
@@ -251,7 +253,21 @@ dotnet ef migrations add <MigrationName> --project src/Host --context SqliteAppl
 
 ## Testing
 
-There is currently no automated test suite. Contributions adding test coverage (unit or integration) are very welcome.
+Unit tests are built with **xUnit** in [tests/Host.Tests/Host.Tests.csproj](tests/Host.Tests/Host.Tests.csproj) and registered in [Passerelle.slnx](Passerelle.slnx).
+
+### Running the tests
+
+```bash
+dotnet test Passerelle.slnx
+```
+
+### Current coverage
+
+- **EXIF metadata (`ExifMetadataHelperTests`)** — extraction of camera, exposure, capture date, and GPS coordinates, GPS removal, GPS coordinate creation/overriding, and graceful handling of corrupt payloads.
+- **Gallery storage (`GalleryStorageServiceTests`)** — upload processing, EXIF orientation, WebP thumbnail/preview generation with metadata stripping, location privacy modes (`Original`, `Overridden`, `Hidden`), supported image formats (`.png`, `.webp`, `.gif`, `.bmp`, `.tiff`), and corrupt image rejection.
+- **Site logo storage (`SiteLogoStorageServiceTests`)** — raster logo resizing and metadata stripping, corrupt file handling, and SVG `<script>` / event-handler sanitization.
+
+Contributions expanding test coverage (unit or integration) are very welcome.
 
 ## Contributing
 
