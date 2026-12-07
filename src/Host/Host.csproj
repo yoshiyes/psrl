@@ -7,6 +7,9 @@
         <AssemblyName>Passerelle.Host</AssemblyName>
     </PropertyGroup>
     <ItemGroup>
+        <InternalsVisibleTo Include="Passerelle.Host.Tests" />
+    </ItemGroup>
+    <ItemGroup>
         <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" />
         <PackageReference Include="Microsoft.AspNetCore.Identity.UI" />
         <PackageReference Include="Microsoft.EntityFrameworkCore.Design">
@@ -22,7 +25,8 @@
         <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" />
         <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL.NodaTime" />
         <PackageReference Include="Serilog.AspNetCore" />
-        <PackageReference Include="SixLabors.ImageSharp" />
+        <PackageReference Include="MetadataExtractor" />
+        <PackageReference Include="Meziantou.Framework.Imaging" />
         <PackageReference Include="System.ServiceModel.Syndication" />
     </ItemGroup>
     <ItemGroup>
