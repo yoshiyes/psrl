@@ -6,7 +6,7 @@ COPY Directory.Packages.props ./
 COPY src/Domain/Domain.csproj src/Domain/
 COPY src/Host/Host.csproj src/Host/
 
-RUN dotnet restore Passerelle.slnx
+RUN dotnet restore src/Host/Host.csproj
 
 COPY . .
 
