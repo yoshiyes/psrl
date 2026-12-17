@@ -57,7 +57,11 @@ public static class DbSeeder
 
         if (!await db.SiteSettings.AnyAsync())
         {
-            db.SiteSettings.Add(new SiteSettings { IsGalleryEnabled = true });
+            db.SiteSettings.Add(new SiteSettings
+            {
+                IsGalleryEnabled = true,
+                ShowFooterCredit = true
+            });
             await db.SaveChangesAsync();
         }
         

@@ -1,8 +1,10 @@
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Options;
 using Microsoft.Extensions.Primitives;
 using Passerelle.Domain.Entities;
 using Passerelle.Host.Filters;
 using Passerelle.Host.Interfaces;
+using Passerelle.Host.Options;
 using Passerelle.Host.ViewModels;
 
 namespace Passerelle.Host.Controllers;
@@ -12,7 +14,8 @@ namespace Passerelle.Host.Controllers;
 public sealed class GalleryController(
     IGalleryRepository galleryRepository,
     IImageTagRepository tagRepository,
-    IGalleryStorageService storageService) : Controller
+    IGalleryStorageService storageService,
+    IOptions<CacheOptions> cacheOptions) : Controller
 {
     [HttpGet("")]
     public async Task<IActionResult> Index(string? q, string? type, string[]? tag, string? sort = null, int page = 1)
@@ -86,7 +89,7 @@ public sealed class GalleryController(
         if (filePath is null)
             return NotFound();
 
-        Response.Headers.CacheControl = "public, max-age=86400";
+        Response.Headers.CacheControl = cacheOptions.Value.GetMediaCacheControlHeader();
 
         if (!string.IsNullOrWhiteSpace(downloadFileName))
             return PhysicalFile(filePath, contentType, downloadFileName);

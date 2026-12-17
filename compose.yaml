@@ -29,6 +29,10 @@ services:
       # Auth route
       Authentication__AuthRoute: "/auth"
       Authentication__LoginPath: "/auth/login"
+
+      # Cache
+      Cache__SiteSettingsMinutes: 10
+      Cache__MediaMinutes: 1440
     volumes:
       - passerelle_data:/app/data
     depends_on:

@@ -264,4 +264,42 @@
   <data name="Admin_Settings_Gallery_Enabled" xml:space="preserve"><value>Activée</value></data>
   <data name="Admin_Settings_Gallery_Disabled" xml:space="preserve"><value>Désactivée</value></data>
   <data name="Admin_Settings_Save" xml:space="preserve"><value>Enregistrer les préférences</value></data>
+
+  <data name="Rss_TitleFormat" xml:space="preserve"><value>{0} - Derniers liens</value></data>
+  <data name="Rss_FeedDescription" xml:space="preserve"><value>Derniers liens partagés sur {0}</value></data>
+
+  <data name="Admin_Settings_Branding_Title" xml:space="preserve"><value>Identité du site</value></data>
+  <data name="Admin_Settings_Branding_Description" xml:space="preserve"><value>Personnalisez le nom du site affiché dans l’en-tête, les titres de page et le flux RSS, ainsi que le logo du header.</value></data>
+  <data name="Admin_Settings_SiteName_Label" xml:space="preserve"><value>Nom du site</value></data>
+  <data name="Admin_Settings_SiteName_Help" xml:space="preserve"><value>Affiché dans le header, l’administration, le titre des pages, la connexion et le flux RSS.</value></data>
+  <data name="Admin_Settings_SiteName_Placeholder" xml:space="preserve"><value>Passerelle</value></data>
+  <data name="Admin_Settings_Logo_Label" xml:space="preserve"><value>Logo du header</value></data>
+  <data name="Admin_Settings_Logo_Help" xml:space="preserve"><value>Formats acceptés : PNG, JPG, WebP ou SVG (2 Mo max). Les images matricielles sont optimisées automatiquement.</value></data>
+  <data name="Admin_Settings_Logo_Current" xml:space="preserve"><value>Logo actuel :</value></data>
+  <data name="Admin_Settings_Logo_Default" xml:space="preserve"><value>Icône par défaut</value></data>
+  <data name="Admin_Settings_Logo_Remove" xml:space="preserve"><value>Réinitialiser vers l’icône par défaut</value></data>
+
+  <data name="Admin_Settings_Footer_Title" xml:space="preserve"><value>Pied de page (Footer)</value></data>
+  <data name="Admin_Settings_Footer_Description" xml:space="preserve"><value>Configurez les informations affichées dans le pied de page public et d’administration.</value></data>
+  <data name="Admin_Settings_FooterLeftText_Label" xml:space="preserve"><value>Texte à gauche (facultatif)</value></data>
+  <data name="Admin_Settings_FooterLeftText_Help" xml:space="preserve"><value>Laissez vide pour afficher le nom du site avec un lien vers l’accueil.</value></data>
+  <data name="Admin_Settings_FooterLeftText_Placeholder" xml:space="preserve"><value>Ex : © 2026 Mon site — Tous droits réservés</value></data>
+  <data name="Admin_Settings_FooterCredit_Label" xml:space="preserve"><value>Crédit à droite</value></data>
+  <data name="Admin_Settings_FooterCredit_Shown" xml:space="preserve"><value>Affiché</value></data>
+  <data name="Admin_Settings_FooterCredit_Hidden" xml:space="preserve"><value>Masqué</value></data>
+  <data name="Admin_Settings_FooterCreditName_Label" xml:space="preserve"><value>Nom ou libellé du crédit</value></data>
+  <data name="Admin_Settings_FooterCreditName_Placeholder" xml:space="preserve"><value>debugmoi</value></data>
+  <data name="Admin_Settings_FooterCreditName_Help" xml:space="preserve"><value>Laissez vide pour afficher le crédit par défaut.</value></data>
+  <data name="Admin_Settings_FooterCreditUrl_Label" xml:space="preserve"><value>URL du crédit (facultatif)</value></data>
+  <data name="Admin_Settings_FooterCreditUrl_Placeholder" xml:space="preserve"><value>https://debugmoi.fr</value></data>
+  <data name="Admin_Settings_FooterCreditUrl_Help" xml:space="preserve"><value>Si renseignée, le libellé du crédit devient un lien cliquable (http:// ou https://).</value></data>
+
+  <data name="Validation_SiteName_Required" xml:space="preserve"><value>Le nom du site est obligatoire.</value></data>
+  <data name="Validation_SiteName_Length" xml:space="preserve"><value>Le nom du site ne doit pas dépasser 80 caractères.</value></data>
+  <data name="Validation_LogoFile_Invalid" xml:space="preserve"><value>Le fichier logo sélectionné n’est pas valide (formats autorisés : PNG, JPG, WebP, SVG).</value></data>
+  <data name="Validation_LogoFile_TooLarge" xml:space="preserve"><value>Le logo ne doit pas dépasser 2 Mo.</value></data>
+  <data name="Validation_FooterLeftText_Length" xml:space="preserve"><value>Le texte du footer ne doit pas dépasser 200 caractères.</value></data>
+  <data name="Validation_FooterCreditName_Length" xml:space="preserve"><value>Le libellé du crédit ne doit pas dépasser 100 caractères.</value></data>
+  <data name="Validation_FooterCreditUrl_Length" xml:space="preserve"><value>L’URL du crédit ne doit pas dépasser 250 caractères.</value></data>
+  <data name="Validation_FooterCreditUrl_Invalid" xml:space="preserve"><value>L’URL du crédit doit être une adresse HTTP ou HTTPS valide.</value></data>
 </root>
